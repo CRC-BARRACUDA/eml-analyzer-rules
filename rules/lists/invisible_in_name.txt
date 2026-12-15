@@ -1,0 +1,20 @@
+# Characters that take up room, or none, and show nothing: what a file name is
+# padded with so that the ending it really has is pushed out of sight, or
+# written backwards. The entry is the character itself, before the `#`; what
+# it is stands after it, because it cannot be seen.
+#
+# A blank that is not a space. A column shows `report.pdf` and then nothing,
+# for as long as the padding lasts.
+⠀           # U+2800 braille pattern blank
+ㅤ           # U+3164 hangul filler
+ᅟ           # U+115F hangul choseong filler
+ᅠ           # U+1160 hangul jungseong filler
+ﾠ           # U+FFA0 halfwidth hangul filler
+# Nothing at all, three times over. One alone is left by copying a name out of
+# a web page; a joiner (U+200C, U+200D) is how Persian and emoji are written,
+# and is not here.
+​​​         # U+200B zero width space, three in a row
+# The rest of the name is drawn right to left: `invoice<U+202E>fdp.exe` reads
+# as `invoiceexe.pdf`.
+‮           # U+202E right-to-left override
+‭           # U+202D left-to-right override

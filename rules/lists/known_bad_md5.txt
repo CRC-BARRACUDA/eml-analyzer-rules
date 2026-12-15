@@ -1,0 +1,11 @@
+# Files already seen in an attack, by the MD5 of the attachment as it is
+# attached. A hash knows one file: change a byte and it is another, so this
+# only ever adds certainty about a message and never clears one.
+#
+# One entry a line, and where it was seen after the `#`.
+
+# 2026-12-14, a shortcut dressed as a PDF in a zip, sent from a broken-into
+# regional administration mailbox; the shortcut fetches the loader of the
+# Azalea Agent RAT.
+# SHA-256 5d38428bd90f0c8f0746adabc842ec213d88d96b046897f4458d268a95e60cdb
+a89924c5ff04e5f93ca543185e79118c

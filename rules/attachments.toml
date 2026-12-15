@@ -107,3 +107,28 @@ when  = """
   attachments.exists(a, a.encrypted || ends_any(a.lower, "archive_ext"))
   && (has_any(headers.subject, "password_words") || has_any(body.visible, "password_words"))
 """
+
+# `request.pdf` and then a hundred blanks that are not spaces, and `.lnk` after
+# them: the window shows a PDF, and what it really is has run off the edge. Or
+# a mark that turns the rest of the name round, or simply a long run of spaces.
+# Nothing that saves a file names it so — in the attachment's own name, or in
+# a name inside the archive.
+[[rule]]
+id    = "attachment.invisible_in_name"
+title = { en = "CRITICAL: a file name hides its real ending behind invisible characters", uk = "КРИТИЧНО: назва файлу ховає справжнє розширення за невидимими символами" }
+over  = "attachments"
+score = 100
+when  = '''
+  has_any(a.lower, "invisible_in_name") || a.lower.contains("     ")
+  || a.inner.exists(n, has_any(n, "invisible_in_name") || n.contains("     "))
+'''
+note  = { en = "SUSPICIOUS (Name padded with invisible characters)", uk = "ПІДОЗРІЛО (Назву доповнено невидимими символами)" }
+
+# The file itself, seen before.
+[[rule]]
+id    = "attachment.known_bad"
+title = { en = "CRITICAL: an attachment is a file already known to be malicious", uk = "КРИТИЧНО: вкладення — файл, уже відомий як шкідливий" }
+over  = "attachments"
+score = 100
+when  = 'in_list(a.md5, "known_bad_md5")'
+note  = { en = "CRITICAL (Known malicious file)", uk = "КРИТИЧНО (Відомий шкідливий файл)" }
